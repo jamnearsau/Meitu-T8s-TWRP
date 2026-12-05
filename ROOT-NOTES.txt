@@ -1,0 +1,19 @@
+Root:
+1.系统内开启OEM解锁开关
+
+2.adb命令：adb reboot bootloader
+重启进入fastboot
+
+3.进入fastboot后，adb命令：fastboot flashing unlock
+然后按音量上键确认解锁bootloader
+
+4.机器会自动重启恢复出厂
+
+5.进入系统后安装Magisk-v27.0.apk，提取本机boot.img，使用Magisk修补boot
+注意：美图没有完整的文件管理，需要安装一个第三方文件管理器比如re或者es，才能调用打开boot.img文件
+
+6.Magisk修补boot后，拷贝到电脑，重新adb命令：adb reboot bootloader来重启进入fastboot
+
+7.进入fastboot后，adb命令：fastboot flash boot boot.img（替换成修补后的boot文件名）
+
+8.刷完重启进入系统，打开Magisk修复环境，重启，至此root结束。
